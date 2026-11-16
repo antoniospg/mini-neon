@@ -1,0 +1,6 @@
+[package]
+name = "pageserver"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

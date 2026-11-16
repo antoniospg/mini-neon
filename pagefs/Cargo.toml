@@ -1,0 +1,6 @@
+[package]
+name = "pagefs"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
