@@ -1,1 +1,27 @@
+# Build output
 /target
+**/target/
+
+# Lockfile
+Cargo.lock
+
+# rustfmt backups
+**/*.rs.bk
+
+# Debug symbols and profiling
+*.pdb
+*.dSYM/
+perf.data*
+flamegraph.svg
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local env and logs
+.env
+.env.*
+*.log
