@@ -36,10 +36,11 @@ impl ThreadPool {
 
 impl Drop for ThreadPool {
     fn drop(&mut self) {
-        println!("drop threadpool");
+        dbg!("drop threadpool");
         drop(self.tx.take());
+
         for worker in self.workers.drain(..) {
-            println!("shutting down thread {}", worker.id);
+            dbg!("shutting down thread {}", worker.id);
             worker.handle.join().unwrap();
         }
     }
@@ -58,11 +59,11 @@ impl Worker {
                 let message = rx.lock().unwrap().recv();
                 match message {
                     Ok(f) => {
-                        println!("worker {} got a job", id);
+                        dbg!("worker {} got a job", id);
                         f();
                     },
                     Err(_) => {
-                        println!("worker {} got cancelled", id);
+                        dbg!("worker {} got cancelled", id);
                         break;
                     }
                 }
